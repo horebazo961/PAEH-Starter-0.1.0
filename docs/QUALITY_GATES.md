@@ -25,6 +25,19 @@
 - Performance is measured on target hardware.
 - Assets have known provenance and compatible licenses.
 
+## Security Assurance gates (0.2)
+- [ ] Coverage ledger produced (examined vs pending).
+- [ ] Findings conform to `audit/templates/findings.schema.json` (validated by script).
+- [ ] No hypothesized finding promoted to confirmed without evidence.
+- [ ] Confirmed critical findings resolved or explicitly accepted by human.
+- [ ] High findings have an explicit human decision.
+- [ ] Patch verification performed independently of the patch author when patches exist.
+- [ ] No secrets exposed in the reviewed tree.
+- [ ] Independent Judge recommendation recorded.
+- [ ] Residual risks stated.
+
+Installing the Security Assurance layer does **not** by itself make the system certified or safe for production.
+
 ## Evidence format
 For each check record:
 - Check name.

@@ -31,6 +31,23 @@ Use when multiple systems or decisions interact, the work spans multiple phases,
 
 Never treat a generated spec as user approval. Wait for explicit acceptance before implementation when the spec changes scope, architecture, cost or risk.
 
+## Lane 4 — SECURITY ASSURANCE (0.2)
+Use for security reviews, pre-release audits and residual-risk assessment.
+
+Pipeline:
+```
+RECON → HUNTERS → VERIFIER → (PATCH) → PATCH VERIFIER → INDEPENDENT JUDGE → RELEASE GATE (human)
+```
+
+Rules:
+- Hypothesis is never a confirmed finding without evidence.
+- Exploitation only inside an authorized isolated sandbox (see protocol).
+- Patch author is never the sole evaluator of the patch.
+- Release gate blocks on unresolved criticals, un-decided highs, failed mandatory tests, exposed secrets, incomplete patch verification or unbacked coverage claims.
+- Final production approval is always human.
+
+Full protocol: `docs/SECURITY_AUDIT_PROTOCOL.md`.
+
 ## Risk scale
 - R0: explanation or read-only inspection.
 - R1: local, reversible, low-impact change.
