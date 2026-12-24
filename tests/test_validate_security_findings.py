@@ -76,7 +76,7 @@ class ValidatorTests(unittest.TestCase):
         self.assertIn("invalid JSON", out)
 
     def test_root_not_object(self):
-        code, out = run_validator([1, 2, 3])
+        code, out = run_validator("[1, 2, 3]")
         self.assertEqual(code, 1)
         self.assertIn("Root value must be a JSON object", out)
 

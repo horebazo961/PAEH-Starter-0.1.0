@@ -1,7 +1,15 @@
-# Security Audit Protocol (PAEH 0.2)
+# Security Audit Protocol (PAEH 0.2.1)
 
 ## Purpose
-Define a repeatable, evidence-driven multi-agent security assurance process that integrates with the existing PAEH operating model without replacing it.
+Repeatable, evidence-driven multi-agent security assurance integrated with the PAEH operating model.
+
+## Canonical contract
+All findings MUST follow `docs/FINDINGS_CONTRACT.md` and pass `scripts/validate_security_findings.py`.
+
+Critical rules:
+- `CONFIRMED` requires non-empty `evidence`.
+- `PENDING_SANDBOX` is **never** equivalent to `CONFIRMED`.
+- Absence of reproduction does not prove absence of the defect.
 
 ## Pipeline
 ```
@@ -12,54 +20,37 @@ RECON → HUNTERS → VERIFIER → (REPRODUCTION) → PATCH → PATCH VERIFIER �
 | Agent | Responsibility | Edit rights |
 |-------|----------------|-------------|
 | security-recon | Attack-surface map + coverage plan | Read-only |
-| security-hunter | Hypothesized findings with evidence | Read-only (preferred) |
-| security-verifier | Reproduce / refute findings | Read-heavy; sandbox only for exploitation |
-| patch-verifier | Independent validation of patches | Read-only evaluation of patch + tests |
-| independent-judge | Release-gate recommendation | Read-only |
+| security-hunter | Hypothesized findings | Read-only (preferred) |
+| security-verifier | Reproduce / refute under isolation gate | Read-heavy |
+| patch-verifier | Independent patch validation | Read-only evaluation |
+| independent-judge | Release-gate recommendation + provider/model metadata | Read-only |
 
-## Evidence requirements
-Every finding must carry:
-- Unique ID
-- Category
-- Affected file / location
-- Evidence
-- Impact
-- Exploitation conditions (when known)
-- Confidence
-- Reproduction status
-- Verification result
-- Limitations
+## Isolation
+Exploitation tests are gated by `scripts/isolation_preflight.py` and the design in `docs/SECURITY_ISOLATION.md`. If isolation cannot be demonstrated, status remains `PENDING_SANDBOX`.
 
-Hypothesis is never promoted to confirmed without recorded evidence.
+## Secret & dependency scanning
+Follow `docs/SECRET_AND_DEPENDENCY_SCANNING.md`. Do not claim history is clean unless it was examined.
 
-## Sandbox requirements (exploitation)
-Minimum isolation guarantees:
-- No production credentials
-- No access to internal networks
-- No Docker socket
-- No privileged execution
-- No sensitive host mounts
-- Network disabled by default
-- Non-privileged user
-- Resource and time limits
-- Disposable test data
-
-If any of the above cannot be guaranteed, do **not** run exploitation tests. Mark the finding `PENDING_SANDBOX`.
-
-## Release Gate (blocking conditions)
-- Critical confirmed vulnerabilities unresolved
+## Release Gate — BLOCK when
+- Critical CONFIRMED findings unresolved
 - High findings without explicit human decision
 - Mandatory tests failed or not executed
 - Secrets exposed
 - Incomplete patch verification for confirmed issues
-- Coverage declared but not backed by ledger
+- Coverage not backed by ledger
+- Findings package fails contract validation
 
-Final production approval is always human. Installing this layer does **not** certify the system as secure.
+Final production approval is always human. This layer does **not** certify the system as secure.
 
-## Artifacts
-- Findings document conforming to `audit/templates/findings.schema.json`
-- Coverage ledger (`audit/templates/coverage-ledger.json`)
-- Verification and judge reports
+## Implementation status (honest)
 
-## Validation
-Run `scripts/validate_security_findings.py` against any findings JSON before treating the audit package as complete.
+| Component | State |
+|-----------|-------|
+| Findings contract + schema 0.2.1 | Implemented |
+| Robust validator + unit tests | Implemented & tested |
+| Agent prompts aligned to contract | Implemented |
+| Isolation preflight (block when unsafe) | Implemented & tested |
+| Full container/VM sandbox | Pending infrastructure |
+| Live multi-agent OpenCode orchestration | Not executed in this delivery |
+| Orchestration data-flow simulation | Simulated & tested |
+| Secret/history/SCA automated runs | Procedure documented; scans not claimed |
