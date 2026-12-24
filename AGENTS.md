@@ -19,7 +19,7 @@ Before non-trivial changes:
 - **ANSWER**: read-only. Explain, research, audit. Do not edit.
 - **FOCUSED CHANGE**: bounded scope. Smallest coherent change + verification.
 - **SPEC-DRIVEN**: multi-system or high-risk. Spec + explicit approval before implementation.
-- **SECURITY ASSURANCE** (0.2): multi-agent pipeline RECON → HUNTERS → VERIFIER → PATCH VERIFIER → INDEPENDENT JUDGE → RELEASE GATE. See `docs/SECURITY_AUDIT_PROTOCOL.md`.
+- **SECURITY ASSURANCE** (0.2.1): multi-agent pipeline RECON → HUNTERS → VERIFIER → PATCH VERIFIER → INDEPENDENT JUDGE → RELEASE GATE. Findings MUST follow `docs/FINDINGS_CONTRACT.md` and pass `scripts/validate_security_findings.py`. See `docs/SECURITY_AUDIT_PROTOCOL.md`.
 
 ## 5. Risk scale
 - R0: read-only / explanation.
@@ -32,7 +32,8 @@ Before non-trivial changes:
 - Ask before destructive, external or costly actions.
 - Never invent facts. Separate verified, assumed, hypothesized and unknown.
 - Do not push to remote, deploy or spend without approval.
-- Security agents (recon, hunter, verifier, patch-verifier, independent-judge) operate under read-only or least-privilege defaults. Exploitation tests only inside an authorized isolated sandbox.
+- Security agents operate under read-only or least-privilege defaults.
+- Exploitation only when isolation can be demonstrated (`scripts/isolation_preflight.py` + `docs/SECURITY_ISOLATION.md`). Otherwise status remains `PENDING_SANDBOX` — never treat as `CONFIRMED`.
 
 ## 7. Documentation discipline
 Update project state, decisions and next steps when architecture, behavior or risks change. Prefer concise, dated, evidence-backed records. Avoid duplicate documentation.
