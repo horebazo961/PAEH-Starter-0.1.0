@@ -22,8 +22,8 @@ It is inspired by the public design ideas in [Eric Risco's rsc-harness](https://
 ## Quick start
 
 ```bash
-git clone <your-repository-url>
-cd PERSONAL-AI-ENGINEERING-HARNESS
+git clone https://github.com/horebazo961/PAEH-Starter-0.1.0.git
+cd PAEH-Starter-0.1.0
 ```
 
 Copy the starter files into a new project, or use this repository as a template. For an existing project, inspect first and merge the relevant files rather than overwriting project-specific instructions.
@@ -39,10 +39,32 @@ Read `docs/INSTALLATION.md` before installing optional integrations. Do not inst
 ## Work lanes
 
 - **ANSWER** — read-only explanations, research, comparisons, audits.
-- **FOCUSED CHANGE** — bounded feature, bugfix or refactor.
+- **FOCUSED CHANGE** — bounded feature, bug fix or refactor.
 - **SPEC-DRIVEN DEVELOPMENT** — multi-system or high-risk work with explicit approval.
+- **SECURITY ASSURANCE (0.2)** — multi-agent security audit pipeline (RECON → HUNTERS → VERIFIER → PATCH VERIFIER → INDEPENDENT JUDGE → RELEASE GATE).
 
-See `docs/OPERATING_MODEL.md` for the full protocol.
+See `docs/OPERATING_MODEL.md` and `docs/SECURITY_AUDIT_PROTOCOL.md`.
+
+## Security Assurance Layer 0.2
+
+Optional but recommended for any work that handles authentication, secrets, external input or production data.
+
+| Component | Path |
+|-----------|------|
+| Agents | `.opencode/agents/security-*.md`, `patch-verifier.md`, `independent-judge.md` |
+| Skill | `.opencode/skills/security-audit/SKILL.md` |
+| Protocol | `docs/SECURITY_AUDIT_PROTOCOL.md` |
+| Findings schema | `audit/templates/findings.schema.json` |
+| Coverage ledger | `audit/templates/coverage-ledger.json` |
+| Validator | `scripts/validate_security_findings.py` |
+
+**Important:** Installing this layer does **not** certify the system as secure. It provides a structured way to document what was examined, what was hypothesized, what was reproduced, what was fixed, how fixes were verified, and what residual risks remain. Final production approval is always human.
+
+Example validation:
+
+```bash
+python3 scripts/validate_security_findings.py path/to/findings.json
+```
 
 ## Structure
 
@@ -51,10 +73,12 @@ See `docs/OPERATING_MODEL.md` for the full protocol.
 ├── AGENTS.md                 # Portable agent contract (core)
 ├── opencode.jsonc            # OpenCode permissions & subagents
 ├── .opencode/
-│   ├── agents/               # Role prompts (architect, researcher, reviewer...)
+│   ├── agents/               # Role prompts (architect, security-*, reviewer...)
 │   ├── commands/             # Slash-style commands
-│   └── skills/               # Progressive skills
-├── docs/                     # Operating model, quality gates, architecture...
+│   └── skills/               # Progressive skills (incl. security-audit)
+├── audit/templates/          # Findings schema + coverage ledger
+├── docs/                     # Operating model, quality gates, security protocol...
+├── scripts/                  # Validation utilities
 ├── templates/                # PROJECT_STATE, FEATURE_SPEC, DECISION_RECORD
 └── examples/                 # Reference project briefs
 ```
