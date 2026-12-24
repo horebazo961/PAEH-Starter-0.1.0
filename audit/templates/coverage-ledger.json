@@ -1,0 +1,18 @@
+{
+  "schema_version": "0.2",
+  "generated_at": "",
+  "project": "",
+  "examined": {
+    "files": [],
+    "categories": []
+  },
+  "pending": {
+    "files": [],
+    "categories": []
+  },
+  "out_of_scope": {
+    "items": [],
+    "rationale": ""
+  },
+  "notes": ""
+}

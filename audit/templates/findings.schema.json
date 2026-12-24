@@ -1,0 +1,79 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://paeh.local/schemas/findings.schema.json",
+  "title": "PAEH Security Findings",
+  "type": "object",
+  "required": ["schema_version", "generated_at", "findings"],
+  "properties": {
+    "schema_version": { "type": "string", "const": "0.2" },
+    "generated_at": { "type": "string", "format": "date-time" },
+    "project": { "type": "string" },
+    "coverage_ledger_ref": { "type": "string" },
+    "findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["id", "category", "title", "status", "confidence"],
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "category": {
+            "type": "string",
+            "enum": [
+              "injection",
+              "authn",
+              "authz",
+              "secret-exposure",
+              "insecure-default",
+              "misconfiguration",
+              "supply-chain",
+              "crypto",
+              "xss",
+              "ssrf",
+              "path-traversal",
+              "privilege-escalation",
+              "denial-of-service",
+              "information-disclosure",
+              "other"
+            ]
+          },
+          "title": { "type": "string" },
+          "affected_file": { "type": "string" },
+          "location": { "type": "string" },
+          "evidence": { "type": "string" },
+          "impact": { "type": "string" },
+          "exploitation_conditions": { "type": "string" },
+          "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+          "status": {
+            "type": "string",
+            "enum": [
+              "HYPOTHESIZED",
+              "NEEDS_VERIFICATION",
+              "CONFIRMED",
+              "REFUTED",
+              "PARTIALLY_CONFIRMED",
+              "UNABLE_TO_REPRODUCE",
+              "PENDING_SANDBOX",
+              "MITIGATED",
+              "PARTIALLY_MITIGATED",
+              "NOT_MITIGATED",
+              "DEFERRED"
+            ]
+          },
+          "reproduction_result": { "type": "string" },
+          "verification_result": { "type": "string" },
+          "limitations": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["critical", "high", "medium", "low", "informational"]
+          }
+        },
+        "additionalProperties": true
+      }
+    },
+    "residual_risks": {
+      "type": "array",
+      "items": { "type": "string" }
+    }
+  },
+  "additionalProperties": true
+}
