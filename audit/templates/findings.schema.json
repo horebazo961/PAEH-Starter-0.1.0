@@ -5,15 +5,37 @@
   "type": "object",
   "required": ["schema_version", "generated_at", "findings"],
   "properties": {
-    "schema_version": { "type": "string", "const": "0.2" },
-    "generated_at": { "type": "string", "format": "date-time" },
+    "schema_version": {
+      "type": "string",
+      "enum": ["0.2", "0.2.1"]
+    },
+    "generated_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO-8601 date-time"
+    },
     "project": { "type": "string" },
     "coverage_ledger_ref": { "type": "string" },
     "findings": {
       "type": "array",
       "items": {
         "type": "object",
-        "required": ["id", "category", "title", "status", "confidence"],
+        "required": [
+          "id",
+          "category",
+          "title",
+          "status",
+          "severity",
+          "confidence",
+          "affected_file",
+          "location",
+          "evidence",
+          "impact",
+          "exploitation_conditions",
+          "reproduction_result",
+          "verification_result",
+          "limitations"
+        ],
         "properties": {
           "id": { "type": "string", "minLength": 1 },
           "category": {
@@ -36,13 +58,16 @@
               "other"
             ]
           },
-          "title": { "type": "string" },
+          "title": { "type": "string", "minLength": 1 },
           "affected_file": { "type": "string" },
           "location": { "type": "string" },
           "evidence": { "type": "string" },
           "impact": { "type": "string" },
           "exploitation_conditions": { "type": "string" },
-          "confidence": { "type": "string", "enum": ["low", "medium", "high"] },
+          "confidence": {
+            "type": "string",
+            "enum": ["low", "medium", "high"]
+          },
           "status": {
             "type": "string",
             "enum": [
@@ -64,7 +89,7 @@
           "limitations": { "type": "string" },
           "severity": {
             "type": "string",
-            "enum": ["critical", "high", "medium", "low", "informational"]
+            "enum": ["critical", "high", "medium", "low", "informational", "unclassified"]
           }
         },
         "additionalProperties": true
@@ -73,6 +98,22 @@
     "residual_risks": {
       "type": "array",
       "items": { "type": "string" }
+    },
+    "judge_metadata": {
+      "type": "object",
+      "properties": {
+        "provider": { "type": "string" },
+        "model": { "type": "string" },
+        "model_version": { "type": "string" },
+        "evaluation_context": { "type": "string" },
+        "artifacts_examined": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "dictamen": { "type": "string" },
+        "independence_limitations": { "type": "string" }
+      },
+      "additionalProperties": true
     }
   },
   "additionalProperties": true
